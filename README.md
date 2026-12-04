@@ -8,7 +8,7 @@
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
-*[Leia em Português](https://github.com/SidneyBissoli/educabR/blob/main/README.pt-br.md)*
+🇧🇷 [Leia em Português](https://github.com/SidneyBissoli/educabR/blob/main/README.pt-BR.md)
 
 **educabR** gives you direct access to Brazil's main public education
 datasets — from school census and national exams to university indicators
@@ -19,6 +19,10 @@ get a clean, analysis-ready table.
 The package covers 14 datasets published by INEP, FNDE, CAPES, and STN,
 spanning basic education, higher education, graduate programs, and
 FUNDEB funding.
+
+> **Independent project.** educabR is not affiliated with or endorsed by INEP, FNDE,
+> CAPES or the National Treasury (STN). The data belongs to those agencies, downloaded
+> from their official portals as published.
 
 ## Questions it answers
 
@@ -278,6 +282,11 @@ clear_cache()
 ## Acknowledgements
 
 An earlier R package with the same name, focused on importing IDEB data, was developed by [Rodrigo Borges](https://github.com/rodrigoesborges/edubr) (repository since renamed to `edubr`).
+
+## Contributing
+
+Bugs and suggestions through the [issues](https://github.com/SidneyBissoli/educabR/issues).
+Before opening a pull request, run `devtools::check()`.
 
 ## License
 

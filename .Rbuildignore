@@ -15,7 +15,7 @@
 ^doc$
 ^Meta$
 ^plano-expansao-educabR\.md$
-^README\.pt-br\.md$
+^README\.pt-BR\.md$
 ^vignettes/\.build\.timestamp$
 ^vignettes/.*\.html$
 ^vignettes/.*\.knit\.md$
