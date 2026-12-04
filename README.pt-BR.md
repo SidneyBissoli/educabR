@@ -8,7 +8,7 @@
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
-*[Read in English](README.md)*
+🇺🇸 [Read in English](https://github.com/SidneyBissoli/educabR/blob/main/README.md)
 
 O **educabR** dá acesso direto aos principais dados educacionais
 públicos do Brasil — do censo escolar e exames nacionais a indicadores
@@ -19,6 +19,10 @@ dataset, o ano, e receber uma tabela limpa, pronta para análise.
 O pacote cobre 14 conjuntos de dados publicados pelo INEP, FNDE, CAPES
 e STN, abrangendo educação básica, educação superior, pós-graduação e
 financiamento via FUNDEB.
+
+> **Projeto independente.** O educabR não tem vínculo com o INEP, o FNDE, a CAPES ou o
+> Tesouro Nacional (STN) nem é endossado por eles. Os dados são desses órgãos, baixados
+> dos portais oficiais como publicados.
 
 ## Perguntas que ele responde
 
@@ -278,6 +282,11 @@ clear_cache()
 ## Agradecimentos
 
 Um pacote R anterior com o mesmo nome, focado na importação de dados do IDEB, foi desenvolvido por [Rodrigo Borges](https://github.com/rodrigoesborges/edubr) (repositório depois renomeado para `edubr`).
+
+## Como contribuir
+
+Defeitos e sugestões pelas [issues](https://github.com/SidneyBissoli/educabR/issues).
+Antes de abrir um pull request, rode `devtools::check()`.
 
 ## Licença
 

@@ -55,7 +55,7 @@ When wiring up a new dataset getter, touch every layer — partial wiring causes
 3. Roxygen `@export` on the user-facing function, then `Rscript -e "devtools::document()"` to regenerate `man/` and `NAMESPACE`.
 4. New `tests/testthat/test-<dataset>.R` — structure/logic only, no live network (the `EDUCABR_SKIP_DISCOVERY=true` env var is already set in `setup.R`).
 5. Add a usage example in the relevant `vignettes/*.Rmd` (`eval=FALSE`) if the dataset is user-facing.
-6. Bullet under the next-version heading in `NEWS.md`, and add the function/years row to **both** `README.md` and `README.pt-br.md` tables.
+6. Bullet under the next-version heading in `NEWS.md`, and add the function/years row to **both** `README.md` and `README.pt-BR.md` tables.
 
 ### Data source variations
 
@@ -119,4 +119,4 @@ positional-arg behavior is intentionally gone.
 - Vignettes use `eval=FALSE` (no network during build). Vignettes in `vignettes/*.Rmd` are the canonical end-to-end usage examples per dataset; consult them before inventing new API patterns.
 - The `cli` package is used for all user-facing messages (not `message()` or `cat()`)
 - Deprecations use `lifecycle::deprecate_warn()` / `deprecate_soft()`, not bare `.Deprecated()` or `warning()`. Match the existing pattern in `R/get-ideb.R`.
-- `README.md` (English) and `README.pt-br.md` (Portuguese) are both user-facing — keep them in sync when changing examples or feature lists.
+- `README.md` (English) and `README.pt-BR.md` (Portuguese) are both user-facing — keep them in sync when changing examples or feature lists.
