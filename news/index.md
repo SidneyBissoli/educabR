@@ -2,6 +2,8 @@
 
 ## educabR 2.0.0
 
+CRAN release: 2026-11-06
+
 This release fixes bugs that returned **wrong or incomplete data without
 any error or warning**. Most important:
 **[`get_enade()`](https://sidneybissoli.github.io/educabR/reference/get_enade.md)

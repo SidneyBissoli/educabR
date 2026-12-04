@@ -95,7 +95,7 @@ causes silent test gaps and broken docs:
 5.  Add a usage example in the relevant `vignettes/*.Rmd` (`eval=FALSE`)
     if the dataset is user-facing.
 6.  Bullet under the next-version heading in `NEWS.md`, and add the
-    function/years row to **both** `README.md` and `README.pt-br.md`
+    function/years row to **both** `README.md` and `README.pt-BR.md`
     tables.
 
 ### Data source variations
@@ -228,6 +228,6 @@ intentionally gone.
   [`.Deprecated()`](https://rdrr.io/r/base/Deprecated.html) or
   [`warning()`](https://rdrr.io/r/base/warning.html). Match the existing
   pattern in `R/get-ideb.R`.
-- `README.md` (English) and `README.pt-br.md` (Portuguese) are both
+- `README.md` (English) and `README.pt-BR.md` (Portuguese) are both
   user-facing — keep them in sync when changing examples or feature
   lists.
