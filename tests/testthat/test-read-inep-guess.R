@@ -47,6 +47,44 @@ test_that("detect_encoding calls an all-ASCII file UTF-8", {
   expect_equal(detect_encoding(f), "UTF-8")
 })
 
+test_that("detect_encoding calls UTF-8 a file with a few damaged cells", {
+  # SAEB 2025 diretor: UTF-8 with 3,849 cells damaged at the source out of
+  # 39,538; "latin1" on the first invalid byte turned the rest into mojibake
+  f <- withr::local_tempfile(fileext = ".csv")
+  good <- c(charToRaw("1;n"), as.raw(c(0xC3, 0xA3)), charToRaw("o\n"))
+  bad <- c(charToRaw("2;N"), as.raw(0xC3), charToRaw("fO\n"))
+  writeBin(c(charToRaw("ID;Q\n"), bad, rep(good, 9)), f)
+
+  expect_equal(detect_encoding(f), "UTF-8")
+})
+
+test_that("detect_encoding keeps latin1 when most accented lines are invalid", {
+  f <- withr::local_tempfile(fileext = ".csv")
+  latin <- c(charToRaw("1;n"), as.raw(0xE3), charToRaw("o\n"))
+  utf <- c(charToRaw("2;n"), as.raw(c(0xC3, 0xA3)), charToRaw("o\n"))
+  writeBin(c(charToRaw("ID;Q\n"), rep(latin, 9), utf), f)
+
+  expect_equal(detect_encoding(f), "latin1")
+})
+
+test_that("a re-read text column of a latin1 file is decoded once", {
+  # SAEB 2025 professor: Q002 is empty in the first rows, so it is re-read;
+  # its 30 accented answers came back as "N\u00c3\u00a3o"
+  f <- withr::local_tempfile(fileext = ".csv")
+  rows <- c(
+    charToRaw("ID;Q002\n"),
+    charToRaw(paste0(seq_len(1500), ";\n", collapse = "")),
+    charToRaw("1501;N"),
+    as.raw(0xE3),
+    charToRaw("o\n")
+  )
+  writeBin(rows, f)
+
+  df <- suppressMessages(read_inep_file(f, delim = ";", quiet = TRUE))
+
+  expect_identical(df$Q002[1501], "N\u00e3o")
+})
+
 test_that("answer letters T/F stay text instead of becoming logical", {
   # SAEB 2021 diretor: 17,427 answers "F" in TX_RESP_Q106 became FALSE
   f <- withr::local_tempfile(fileext = ".csv")

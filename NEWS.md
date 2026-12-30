@@ -6,6 +6,20 @@
   now in the built-in list of years too, used when that check is off or
   fails.
 
+* Accented text came out garbled in SAEB 2025 (important). In
+  `get_saeb(2025, "diretor")` and `get_saeb(2025, "secretario")` every
+  accented answer of the open-text questions was wrong ("questionÃ¡rio"
+  for "questionário"): 35,689 answers of the principal and 2,093 of the
+  secretary. INEP's files are UTF-8 with a minority of cells damaged at the
+  source, and one damaged cell was enough for the file to be read as
+  latin1. The encoding is now decided by the majority of the accented
+  lines. The cells INEP published damaged (3,849 and 212) keep the
+  replacement character (U+FFFD) where a byte was lost.
+
+* In a latin1 file, a text column that is empty in its first 1,000 rows had
+  its accents decoded twice ("NÃ£o" for "Não"): 30 answers of `Q002` in
+  `get_saeb(2025, "professor")`.
+
 # educabR 2.0.0
 
 This release fixes bugs that returned **wrong or incomplete data without
