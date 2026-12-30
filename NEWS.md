@@ -1,3 +1,11 @@
+# educabR (development version)
+
+* `get_saeb()` lists the 2025 edition, which INEP published in December
+  2026. The files have the same names as in 2023. `get_saeb(2025)` already
+  worked when the package could reach INEP to look for new editions; 2025 is
+  now in the built-in list of years too, used when that check is off or
+  fails.
+
 # educabR 2.0.0
 
 This release fixes bugs that returned **wrong or incomplete data without

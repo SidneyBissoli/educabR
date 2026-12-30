@@ -73,7 +73,7 @@ saeb_ef <- purrr::map(c("5ef", "9ef"), function(s) {
 
 ### Available years
 
-SAEB is conducted every two years: 2011, 2013, 2015, 2017, 2019, 2021, 2023.
+SAEB is conducted every two years: 2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025.
 
 ```{r saeb-years}
 # 2021 data is split by education level

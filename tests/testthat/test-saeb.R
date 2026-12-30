@@ -27,17 +27,17 @@ test_that("validate_year rejects invalid SAEB years", {
 
 test_that("validate_year accepts SAEB boundary years", {
   expect_silent(validate_year(2011, "saeb"))
-  expect_silent(validate_year(2023, "saeb"))
+  expect_silent(validate_year(2025, "saeb"))
 })
 
 test_that("fallback_years returns expected SAEB years", {
   years <- fallback_years("saeb")
 
-  expect_true(2023 %in% years)
+  expect_true(2025 %in% years)
   expect_true(2021 %in% years)
   expect_true(2011 %in% years)
   expect_false(2022 %in% years)
-  expect_equal(length(years), 7)
+  expect_equal(length(years), 8)
 })
 
 # --- build_inep_url ---
