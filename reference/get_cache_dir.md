@@ -23,5 +23,5 @@ Other cache functions:
 
 ``` r
 get_cache_dir()
-#> [1] "/tmp/RtmpWVgBPH/educabR_cache"
+#> [1] "/tmp/RtmpayaD5D/educabR_cache"
 ```
