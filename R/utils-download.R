@@ -977,8 +977,41 @@ detect_encoding <- function(file, chunk_size = 4 * 1024^2) {
       bytes <- kept
     }
     bytes <- bytes[bytes != as.raw(0)]
-    return(if (validUTF8(rawToChar(bytes))) "UTF-8" else "latin1")
+    return(utf8_or_latin1(rawToChar(bytes)))
   }
+}
+
+#' Decide between UTF-8 and latin1 for a chunk of text
+#'
+#' @description
+#' Internal function. A chunk that is valid UTF-8 is UTF-8. One that is
+#' not is judged line by line, among the lines that hold a non-ASCII
+#' byte: latin1 text almost never forms a valid UTF-8 line, so when most
+#' of those lines are valid the file is UTF-8 with a few cells damaged at
+#' the source. SAEB 2025 `TS_DIRETOR.csv` is UTF-8 with 3,849 damaged
+#' cells out of 39,538; calling it latin1 on the first invalid byte
+#' turned the other 35,689 into mojibake. Read as UTF-8, the invalid
+#' bytes of the damaged cells come out as U+FFFD.
+#'
+#' @param text A string of unknown encoding with at least one non-ASCII
+#'   byte.
+#'
+#' @return `"UTF-8"` or `"latin1"`.
+#'
+#' @keywords internal
+utf8_or_latin1 <- function(text) {
+  if (validUTF8(text)) {
+    return("UTF-8")
+  }
+  lines <- strsplit(text, "\n", fixed = TRUE, useBytes = TRUE)[[1]]
+  # an ASCII line is the same in both encodings and says nothing
+  high <- vapply(
+    lines,
+    function(line) any(charToRaw(line) > as.raw(0x7F)),
+    logical(1),
+    USE.NAMES = FALSE
+  )
+  if (mean(validUTF8(lines[high])) > 0.5) "UTF-8" else "latin1"
 }
 
 #' Drop an incomplete UTF-8 sequence at the end of a raw vector
@@ -1219,10 +1252,12 @@ reread_problem_columns <- function(df, file, delim, encoding, n_max = Inf) {
   to_type <- setdiff(bad, as_text)
   if (length(to_type) > 0L) {
     text <- fixed
+    # no `encoding` here: `fixed` is already UTF-8, and converting it from
+    # latin1 a second time turned "N\u00e3o" into "N\u00c3\u00a3o" (SAEB
+    # 2025 professor, 30 answers of `Q002`)
     fixed[to_type] <- readr::type_convert(
       fixed[to_type],
       col_types = readr::cols(.default = readr::col_guess()),
-      locale = readr::locale(encoding = encoding),
       guess_integer = FALSE
     )
     # a column guessed logical again from all values holds letters: text
