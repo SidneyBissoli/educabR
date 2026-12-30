@@ -101,7 +101,7 @@ FUNDEB (Fundo de Manutencao e Desenvolvimento da Educacao Basica e de
 Valorizacao dos Profissionais da Educacao) is the main funding mechanism
 for basic education in Brazil.
 
-Each Excel file from STN contains ~20 data sheets named with a prefix
+Each Excel file from STN contains \~20 data sheets named with a prefix
 indicating the destination (`E_` for states, `M_` for municipalities)
 and a suffix indicating the funding source (e.g., `E_FPE`, `M_ICMS`).
 Each sheet contains two tables: the main FUNDEB transfers and a FUNDEB

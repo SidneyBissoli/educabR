@@ -1,5 +1,14 @@
 # Changelog
 
+## educabR (development version)
+
+- [`get_saeb()`](https://sidneybissoli.github.io/educabR/reference/get_saeb.md)
+  lists the 2025 edition, which INEP published in December 2026. The
+  files have the same names as in 2023. `get_saeb(2025)` already worked
+  when the package could reach INEP to look for new editions; 2025 is
+  now in the built-in list of years too, used when that check is off or
+  fails.
+
 ## educabR 2.0.0
 
 CRAN release: 2026-11-06
@@ -357,8 +366,8 @@ CRAN release: 2026-05-27
 - [`download_inep_file()`](https://sidneybissoli.github.io/educabR/reference/download_inep_file.md)
   timeout is now configurable via
   `options(educabR.download_timeout = N)` (seconds; default 600). Raise
-  it when downloading large microdata (e.g. ENEM `participantes` at ~1.6
-  GB) over a slow link (issue
+  it when downloading large microdata (e.g. ENEM `participantes` at
+  \~1.6 GB) over a slow link (issue
   [\#7](https://github.com/SidneyBissoli/educabR/issues/7)).
 - [`read_inep_file()`](https://sidneybissoli.github.io/educabR/reference/read_inep_file.md)
   now warns before reading files larger than 500 MB entirely into
@@ -378,8 +387,9 @@ CRAN release: 2026-05-27
   `"ND"`) are also passed to `read_excel(na = ...)` so the missing-value
   strings never get allocated as R character vectors. For
   `level = "escola", stage = "anos_iniciais", metric = "indicador"`,
-  this cuts the in-memory result from ~133 MB to ~37 MB (4 years) or ~19
-  MB (1 year), with proportional drops in peak memory during reshape.
+  this cuts the in-memory result from \~133 MB to \~37 MB (4 years) or
+  \~19 MB (1 year), with proportional drops in peak memory during
+  reshape.
 - Character columns from Excel readers
   ([`read_ideb_excel()`](https://sidneybissoli.github.io/educabR/reference/read_ideb_excel.md),
   [`read_excel_safe()`](https://sidneybissoli.github.io/educabR/reference/read_excel_safe.md))

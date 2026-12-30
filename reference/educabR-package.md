@@ -127,7 +127,7 @@ to check the current cache location.
 - `educabR.download_timeout`: HTTP timeout in seconds for
   [`download_inep_file()`](https://sidneybissoli.github.io/educabR/reference/download_inep_file.md).
   Defaults to `600` (10 minutes). Raise it for large microdata (e.g.
-  ENEM `participantes` is ~1.6 GB) on slow connections:
+  ENEM `participantes` is \~1.6 GB) on slow connections:
   `options(educabR.download_timeout = 1800)`.
 
 ## Data source

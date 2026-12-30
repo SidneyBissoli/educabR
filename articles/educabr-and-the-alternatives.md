@@ -49,7 +49,7 @@ in `educabR` 1.1.0.9000 against `microdadosBrasil`’s own README table:
 | School Census (`censo_escolar`) | **1995–2025**, 31 editions | 1995–2014 |
 | Higher Education Census (`censo_superior`) | 2009–2024, 16 editions | **1995–2014** |
 | ENEM (`enem`) | **1998–2025**, 28 editions | — |
-| SAEB (`saeb`) | **2011–2023**, 7 editions | — |
+| SAEB (`saeb`) | **2011–2025**, 8 editions | — |
 | IDEB (`ideb`) | **2017–2025**, 5 editions | — |
 | ENADE (`enade`) | **2004–2023**, 19 editions | — |
 | CPC / IDD / IGC | 2007–2023 / 2014–2023 / 2007–2023 | — |

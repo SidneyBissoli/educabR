@@ -57,7 +57,7 @@ stops and lists the grades available for that year.
 ### Available years
 
 SAEB is conducted every two years: 2011, 2013, 2015, 2017, 2019, 2021,
-2023.
+2023, 2025.
 
 \
 `# 2021 data is split by education level`\

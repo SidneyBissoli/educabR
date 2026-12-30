@@ -62,7 +62,7 @@ performance assessments in Portuguese and Mathematics.</p>
 
 <dl><dt id="arg-year">year<a class="anchor" aria-label="anchor" href="#arg-year"></a></dt>
 <dd><p>The year of the assessment (2011, 2013, 2015, 2017, 2019,
-2021, 2023).</p></dd>
+2021, 2023, 2025).</p></dd>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
@@ -87,13 +87,13 @@ Ignored for other years.</p></li>
 <dt id="arg-serie">serie<a class="anchor" aria-label="anchor" href="#arg-serie"></a></dt>
 <dd><p>For <code>type = "aluno"</code>, the grade to load. Since 2013 INEP
 publishes one student file per grade (<code>TS_ALUNO_&lt;serie&gt;.csv</code>), so
-<code>get_saeb()</code> reads one grade per call. Use INEP's codes, in any case:</p><ul><li><p><code>"2ef"</code>: 2nd grade of elementary school (2019, 2021, 2023)</p></li>
-<li><p><code>"5ef"</code>: 5th grade of elementary school (2013-2023)</p></li>
-<li><p><code>"9ef"</code>: 9th grade of elementary school (2013-2023)</p></li>
+<code>get_saeb()</code> reads one grade per call. Use INEP's codes, in any case:</p><ul><li><p><code>"2ef"</code>: 2nd grade of elementary school (2019 onwards)</p></li>
+<li><p><code>"5ef"</code>: 5th grade of elementary school (2013 onwards)</p></li>
+<li><p><code>"9ef"</code>: 9th grade of elementary school (2013 onwards)</p></li>
 <li><p><code>"3em"</code>: 3rd grade of high school (2013, 2015)</p></li>
 <li><p><code>"3em_ag"</code>, <code>"3em_esc"</code>: 3rd grade of high school, aggregated and
 school samples (2017)</p></li>
-<li><p><code>"34em"</code>: 3rd and 4th grades of high school (2019, 2021, 2023)</p></li>
+<li><p><code>"34em"</code>: 3rd and 4th grades of high school (2019 onwards)</p></li>
 </ul><p>The numbers <code>2</code>, <code>5</code> and <code>9</code> are accepted as shortcuts for <code>"2ef"</code>,
 <code>"5ef"</code> and <code>"9ef"</code>. Required when the edition has more than one
 student file; the error message lists the grades available for the

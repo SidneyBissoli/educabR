@@ -22,7 +22,8 @@ get_saeb(
 
 - year:
 
-  The year of the assessment (2011, 2013, 2015, 2017, 2019, 2021, 2023).
+  The year of the assessment (2011, 2013, 2015, 2017, 2019, 2021, 2023,
+  2025).
 
 - type:
 
@@ -56,18 +57,18 @@ get_saeb(
   student file per grade (`TS_ALUNO_<serie>.csv`), so `get_saeb()` reads
   one grade per call. Use INEP's codes, in any case:
 
-  - `"2ef"`: 2nd grade of elementary school (2019, 2021, 2023)
+  - `"2ef"`: 2nd grade of elementary school (2019 onwards)
 
-  - `"5ef"`: 5th grade of elementary school (2013-2023)
+  - `"5ef"`: 5th grade of elementary school (2013 onwards)
 
-  - `"9ef"`: 9th grade of elementary school (2013-2023)
+  - `"9ef"`: 9th grade of elementary school (2013 onwards)
 
   - `"3em"`: 3rd grade of high school (2013, 2015)
 
   - `"3em_ag"`, `"3em_esc"`: 3rd grade of high school, aggregated and
     school samples (2017)
 
-  - `"34em"`: 3rd and 4th grades of high school (2019, 2021, 2023)
+  - `"34em"`: 3rd and 4th grades of high school (2019 onwards)
 
   The numbers `2`, `5` and `9` are accepted as shortcuts for `"2ef"`,
   `"5ef"` and `"9ef"`. Required when the edition has more than one

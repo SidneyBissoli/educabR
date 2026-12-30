@@ -70,7 +70,7 @@ basic education (early childhood, elementary, and high school).
 
 **Important notes:**
 
-- The microdata contains one row per school (~217,000 schools in 2023).
+- The microdata contains one row per school (\~217,000 schools in 2023).
 
 - Column names are standardized to lowercase with underscores.
 

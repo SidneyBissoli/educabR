@@ -13,8 +13,9 @@ how they vary by region, administrative type, and location.
 
 ## Downloading School Census data
 
-The School Census contains one row per school (~217,000 schools in 2023)
-with over 400 variables covering infrastructure, staffing, and programs.
+The School Census contains one row per school (\~217,000 schools in
+2023) with over 400 variables covering infrastructure, staffing, and
+programs.
 
 \
 `# Download all schools for 2023`\
