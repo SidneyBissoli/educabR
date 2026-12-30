@@ -16,7 +16,7 @@ get_saeb(
 }
 \arguments{
 \item{year}{The year of the assessment (2011, 2013, 2015, 2017, 2019,
-2021, 2023).}
+2021, 2023, 2025).}
 
 \item{type}{Type of data to load. Options:
 \itemize{
@@ -41,13 +41,13 @@ Ignored for other years.
 publishes one student file per grade (\verb{TS_ALUNO_<serie>.csv}), so
 \code{get_saeb()} reads one grade per call. Use INEP's codes, in any case:
 \itemize{
-\item \code{"2ef"}: 2nd grade of elementary school (2019, 2021, 2023)
-\item \code{"5ef"}: 5th grade of elementary school (2013-2023)
-\item \code{"9ef"}: 9th grade of elementary school (2013-2023)
+\item \code{"2ef"}: 2nd grade of elementary school (2019 onwards)
+\item \code{"5ef"}: 5th grade of elementary school (2013 onwards)
+\item \code{"9ef"}: 9th grade of elementary school (2013 onwards)
 \item \code{"3em"}: 3rd grade of high school (2013, 2015)
 \item \code{"3em_ag"}, \code{"3em_esc"}: 3rd grade of high school, aggregated and
 school samples (2017)
-\item \code{"34em"}: 3rd and 4th grades of high school (2019, 2021, 2023)
+\item \code{"34em"}: 3rd and 4th grades of high school (2019 onwards)
 }
 
 The numbers \code{2}, \code{5} and \code{9} are accepted as shortcuts for \code{"2ef"},
